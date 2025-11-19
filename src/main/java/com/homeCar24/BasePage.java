@@ -1,0 +1,28 @@
+package com.homeCar24;
+
+import com.homeCar24.core.DriverManager;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+public class BasePage {
+    protected WebDriver driver;
+
+    // Constructor fetches the driver from DriverManager for current thread
+    public BasePage() {
+        this.driver = DriverManager.getDriver();
+    }
+
+    protected WebElement find(By locator){
+        return driver.findElement(locator);
+    }
+
+    protected void set(By locator, String text){
+        find(locator).clear();
+        find(locator).sendKeys(text);
+    }
+
+    protected void click(By locator){
+        find(locator).click();
+    }
+}
