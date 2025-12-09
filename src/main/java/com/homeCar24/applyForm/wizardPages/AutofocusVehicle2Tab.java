@@ -1,69 +1,54 @@
 package com.homeCar24.applyForm.wizardPages;
 
-import com.homeCar24.homePage.HomePage;
-import com.homeCar24.utils.Waits;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import io.qameta.allure.Step;
 
-import static com.homeCar24.utils.JavaScriptUtility.clickJS;
-import static com.homeCar24.utils.JavaScriptUtility.scrollToElementJS;
-import static com.homeCar24.utils.Waits.fluentWaitUntilVisible;
+public class AutofocusVehicle2Tab extends WizardBasePage {
 
-public class AutofocusVehicle2Tab extends HomePage {
-    // Reusable dropdown button locator with dynamic label
-    private By vehicleDropdownButton(String labelText) {
-        return By.xpath(String.format("//label[normalize-space(text())='%s']//following::button[contains(@class,'form-select')]", labelText));
-    }
-    private String vehicleOptionXpath = "//button[contains(@class,'dropdown-item') and normalize-space(text())='%s']";
-    private By nextButton = By.xpath("//button[@type='submit']");
 
-    public void selectDropdownOption(String labelText, String optionText) {
-        scrollToElementJS(nextButton);
-        WebElement dropdownButton = Waits.waitForClickable(vehicleDropdownButton(labelText));
-        dropdownButton.click();
-        By optionLocator = By.xpath(String.format(vehicleOptionXpath, optionText));
-        fluentWaitUntilVisible(2, optionLocator);
-        WebElement option = Waits.waitForClickable(optionLocator);
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", option);
-        option.click();
-    }
-
+    @Step("Select brand \"{brandName}\"")
     public void selectBrand(String labelTextBrand, String brandName) {
         selectDropdownOption(labelTextBrand, brandName);
     }
 
+    @Step("Select year \"{year}\"")
     public void selectYear(String labelTextYear, String year){
         selectDropdownOption(labelTextYear, year);
     }
 
+    @Step("Select month \"{month}\"")
     public void selectMonth(String labelTextYear, String month){
         selectDropdownOption(labelTextYear, month);
     }
 
+    @Step("Select model \"{model}\"")
     public void selectModel(String labelTextModel, String model){
         selectDropdownOption(labelTextModel, model);
     }
 
+    @Step("Select sub-model \"{subModel}\"")
     public void selectSubModel(String labelTextSubModel, String subModel){
         selectDropdownOption(labelTextSubModel, subModel);
     }
 
+    @Step("Select construction \"{construction}\"")
     public void selectConstruction(String labelTextConstruction, String construction){
         selectDropdownOption(labelTextConstruction, construction);
     }
 
+    @Step("Select engine \"{engine}\"")
     public void selectEngine(String labelTextEngine, String engine){
         selectDropdownOption(labelTextEngine, engine);
     }
 
+    @Step("Select special edition \"{specialEdition}\"")
     public void selectSpecialEdition(String labelTextSpecialEdition, String specialEdition){
         selectDropdownOption(labelTextSpecialEdition, specialEdition);
     }
 
-    public Object goToAutofocusVehicle3Tab() {
-        scrollToElementJS(nextButton);
-        clickJS(nextButton);
-        return new AutofocusVehicle3Tab();
+    @Step("Navigate to Angebot tab (step 3)")
+    public AutofocusVehicle3Tab goToAutofocusVehicle3Tab() {
+        return goToNextTab(AutofocusVehicle3Tab.class);
     }
+
+
 }

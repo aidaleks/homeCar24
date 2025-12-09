@@ -9,6 +9,7 @@ public class HomePage extends BasePage {
 
     private By sellCarButton = By.cssSelector(".ms-0.ms-xl-8.ms-auto.mb-2");
 
+
     public AutofocusVehicle1Tab goToAutofocusVehicle1Tab() {
         Waits.waitForClickable(sellCarButton);
         click(sellCarButton);

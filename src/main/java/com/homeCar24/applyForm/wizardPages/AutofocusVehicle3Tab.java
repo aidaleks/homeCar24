@@ -1,5 +1,11 @@
 package com.homeCar24.applyForm.wizardPages;
 
-public class AutofocusVehicle3Tab {
+import org.openqa.selenium.By;
+
+public class AutofocusVehicle3Tab extends WizardBasePage {
+
+
+
+
 
 }

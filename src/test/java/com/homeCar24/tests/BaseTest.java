@@ -10,12 +10,14 @@ import org.testng.annotations.BeforeMethod;
 import com.homeCar24.utils.Config;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+import org.testng.asserts.Assertion;
 
 public class BaseTest {
 	protected WebDriver driver;
 	protected String baseUrl;
 	protected String startUrl;
 	protected HomePage homePage;
+	protected Assertion assertion;
 
 	@Parameters("browser")
 	@BeforeMethod
